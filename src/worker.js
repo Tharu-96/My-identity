@@ -1,5 +1,5 @@
 // The recipient is a runtime secret. Never send it or provider responses to the browser.
-const canonical = 'https://bipin-kathmandu-studio-bt27.pcampus-5578.chatgpt.site';
+const canonical = 'https://digital-identity-amber-five.vercel.app';
 const recent = new Map();
 const maxBody = 10000;
 const security = {

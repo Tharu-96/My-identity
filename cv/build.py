@@ -24,7 +24,7 @@ W,H=A4
 c=Canvas(str(here.parent/'public'/'Bipin-Tharu-CV.pdf'),pagesize=A4);c.setTitle('Bipin Tharu | Curriculum vitae');c.setAuthor('Bipin Tharu')
 txt(48,70,'Bipin Tharu','heading',36,navy);txt(W-48,66,'Kathmandu, Nepal','dm',11,body,True)
 txt(48,98,'Computer engineering student | Content strategist, scriptwriter and video editor','bold',12,navy)
-for x,t,link in [(48,'LinkedIn','https://www.linkedin.com/in/bipin-tharu-938b28360/'),(122,'GitHub','https://github.com/Tharu-96'),(183,'Portfolio','https://bipin-kathmandu-studio-bt27.pcampus-5578.chatgpt.site/'),(250,'bipintharu53@gmail.com','mailto:bipintharu53@gmail.com')]:
+for x,t,link in [(48,'LinkedIn','https://www.linkedin.com/in/bipin-tharu-938b28360/'),(122,'GitHub','https://github.com/Tharu-96'),(183,'Portfolio','https://digital-identity-amber-five.vercel.app/'),(250,'bipintharu53@gmail.com','mailto:bipintharu53@gmail.com')]:
  txt(x,122,t,'bold',11,ochre)
  w=fm.stringWidth(t,'bold',11);c.setStrokeColor(HexColor(ochre));c.line(x,H-125,x+w,H-125)
  c.linkURL(link,(x,H-128,x+w,H-108),relative=0)

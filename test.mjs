@@ -91,7 +91,7 @@ process.env.VERCEL_PROJECT_PRODUCTION_URL='portfolio.example';
 process.env.CONTACT_TO='owner@example.com';
 await import('./build-site.mjs');
 const built=fs.readFileSync('dist/site/index.html','utf8');
-assert(built.includes('<link rel="canonical" href="https://portfolio.example/">')&&!built.includes('chatgpt.site'));
+assert(built.includes('<link rel="canonical" href="https://portfolio.example/">')&&!built.includes('digital-identity-amber-five.vercel.app'));
 for(const id of ['bidesh','mulberry','paisa'])assert(fs.existsSync('dist/site/media/'+id+'.mp4'));
 const {default:api}=await import('./api/contact.js');
 const deliveries=[];
