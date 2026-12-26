@@ -39,7 +39,7 @@ const langUI=(()=>{
  'Jan 2025':'जनवरी २०२५','Nov 2025':'नोभेम्बर २०२५','2024 – 2027':'२०२४ – २०२७',
  'Social media at DigititUp':'DigititUp मा सामाजिक सञ्जाल व्यवस्थापन',
  'I joined DigititUp Agency as a social media manager. My work starts with a question. What would someone want to know about this business before they visit?':'मैले DigititUp Agency मा सामाजिक सञ्जाल व्यवस्थापकका रूपमा काम सुरु गरेँ। मेरो पहिलो प्रश्न हुन्छ, यहाँ आउनुअघि ग्राहक के जान्न चाहन्छन्?',
- 'Content strategy and development':'कन्टेन्ट रणनीति र विकास',
+ 'Web Developer and Strategist':'वेब डेभलपर तथा रणनीतिकार',
  'At DigititUp, I work with small businesses to understand the problems their customers face and plan content that answers their questions.':'DigititUp मा म साना व्यवसायसँग मिलेर उनीहरूका ग्राहकले भोग्ने समस्या बुझ्छु र तिनका प्रश्नको जवाफ दिने सामग्रीको योजना बनाउँछु।',
  'Download CV':'सीभी डाउनलोड (अङ्ग्रेजी)','Through My Lens':'मेरो लेन्सबाट',
  'What drives me':'मलाई के कुराले तान्छ','Off the clock':'फुर्सदमा म','Drag to rotate or choose an icon':'घुमाउन तान्नुहोस् वा कुनै चिन्ह छान्नुहोस्',
