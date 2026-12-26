@@ -108,8 +108,7 @@
     const lines=['Student. Creator. Explorer.','Exploring AI, one model at a time.','Connecting people and ideas.'];let pos=0;
     const show=()=>{$('.oldIntro p').textContent=lines[pos++%lines.length]};
     $('.oldIntro button').onclick=show;show()
-   },
-   demo:['Visit my earlier portfolio','https://my-portfolio-olive-rho-31.vercel.app/']
+   }
   }
  ];
  function options(selector,names,select){
