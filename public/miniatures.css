@@ -1,0 +1,26 @@
+#projects>.wrap{width:min(90%,1490px)}
+#projects .sectionHeading{flex-wrap:wrap;gap:14px 30px;align-items:baseline}
+#projects .projectTip{font-size:1rem;color:#d3dfef}
+#projects .workCard{--gut:clamp(17px,1.5vw,27px);padding:var(--gut);padding-top:0;border-radius:19px;background:linear-gradient(163deg,#193454ed,#091a34f5 57%,#07152ef7)}
+#projects .workCard.collection{background:linear-gradient(160deg,#40352de8,#122138f9 60%,#09162ff9)}
+#projects .cardHead .mark{display:none}
+#projects .cardHead{margin:19px 0 10px}
+#projects .cardHead h3{font-size:clamp(1.16rem,1.43vw,1.48rem);letter-spacing:-.023em}
+#projects .workCard p{font-size:1rem;line-height:1.51;color:#d5e0f1}
+#projects .projectGrid{gap:clamp(16px,1.55vw,26px);margin-top:32px}
+#projects .modelTray{order:-1;display:block;width:calc(100% + var(--gut)*2);margin-inline:calc(-1 * var(--gut));position:relative;isolation:isolate;aspect-ratio:1.46;border-radius:18px 18px 0 0;touch-action:pan-y;cursor:grab;padding:0;border-bottom:1px solid #a9cbef26;background:radial-gradient(ellipse at 52% 58%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),linear-gradient(145deg,#142b477a,#040e2099)}
+#projects button.modelTray:active{cursor:grabbing}
+#projects .modelTray:before{position:absolute;content:"";inset:68% 13% 10%;background:radial-gradient(ellipse,#000919a3,transparent 69%);transform:rotate(-3deg);z-index:-1}
+#projects .modelTray canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 7px 7px #00061560)}
+.modelTray .turnIcon{position:absolute;right:12px;top:12px;width:22px;height:22px;color:var(--accent);opacity:.68;transition:opacity .3s,transform .5s}
+#projects .workCard:is(:hover,:focus-within) .turnIcon{opacity:1;transform:rotate(-20deg)}
+.modelTray .tryIt{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font:700 .85rem/1.3 DM,Nepali,sans-serif;color:var(--accent);white-space:nowrap;letter-spacing:.005em}
+.modelTray .tryIt:before{content:'▶';font-size:.68em;margin-right:7px;vertical-align:1px}
+#projects .collection .modelTray{cursor:pointer}
+#projects .collection .cardHead .mark{display:flex;height:auto}
+#projects .collection .mark svg{width:26px;height:26px}
+#projects .collection p{margin-bottom:20px}
+#projects .workCard:is(:hover,:focus-within,.moving) .modelTray{border-bottom-color:color-mix(in srgb,var(--accent) 43%,transparent)}
+@media(min-width:601px) and (max-width:1120px){#projects>.wrap{width:min(90%,850px)}}
+@media(max-width:600px){#projects>.wrap{width:min(88%,410px)}#projects .modelTray{max-height:258px}#projects .projectGrid{gap:25px}#projects .workCard{--gut:21px}}
+@media(max-width:360px){#projects .workCard{--gut:15px}}

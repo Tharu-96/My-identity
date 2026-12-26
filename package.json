@@ -1,0 +1,15 @@
+{
+  "name": "bipin-tharu-portfolio",
+  "private": true,
+  "version": "19.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs",
+    "build": "node build.mjs",
+    "test": "node test.mjs",
+    "build:site": "node build-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
