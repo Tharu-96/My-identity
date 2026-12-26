@@ -1,7 +1,8 @@
 # Bipin Tharu · Kathmandu Studio
 
 This is the editable source for version 19. It includes the English and Nepali portfolio, the original media used by the site, the finished English CV and the server code. Four videos use YouTube. Bidesh Ghar, Mulberry and Why Not Just Print Money? play from optimized copies in the media folder.
-Go through this link: https://digital-identity-amber-five.vercel.app/
+check out my digital identity:
+https://digital-identity-amber-five.vercel.app/
 
 ## Run it in VS Code
 
