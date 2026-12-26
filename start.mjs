@@ -10,7 +10,7 @@ createServer(async(req,res)=>{
  try{
   if(req.headers.host!==host+':'+port && req.headers.host!=='localhost:'+port){res.writeHead(403).end();return}
   const path=new URL(req.url,base).pathname;
-  if(['GET','HEAD'].includes(req.method)&&/^\/media\/(bidesh|mulberry|paisa)\.mp4$/.test(path)){
+  if(['GET','HEAD'].includes(req.method)&&/^\/media\/(bidesh|mulberry|paisa|bijuli)\.mp4$/.test(path)){
    const file='.'+path, {size}=statSync(file),match=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range||'');
    const start=match?(match[1]?Number(match[1]):Math.max(0,size-Number(match[2]))):0;
    const end=match?.[1]&&match[2]?Math.min(size-1,Number(match[2])):size-1;

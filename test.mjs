@@ -23,13 +23,13 @@ assert.equal(html.match(/data-scene=/g).length,3);
 assert(html.includes("&amp; video editor"));
 console.log('Passed. All public files match the build.');
 
-for(const id of ['bidesh','mulberry','paisa']){
+for(const id of ['bidesh','mulberry','paisa','bijuli']){
  const path='media/'+id+'.mp4';
  assert(html.includes('data-local="'+path+'"'));
  assert.deepEqual(fs.readFileSync(path),fs.readFileSync('dist/client/'+path));
 }
 assert(!html.includes('id="places"'));
-assert.equal(html.match(/data-film=/g).length,7);
+assert.equal(html.match(/data-film=/g).length,8);
 assert(html.includes('id="model"')&&html.includes('id="activateModel"'));
 assert.equal((await get('showcase.js')).status,200);
 assert.equal((await get('showcase.css')).status,200);
@@ -92,7 +92,7 @@ process.env.CONTACT_TO='owner@example.com';
 await import('./build-site.mjs');
 const built=fs.readFileSync('dist/site/index.html','utf8');
 assert(built.includes('<link rel="canonical" href="https://portfolio.example/">')&&!built.includes('digital-identity-amber-five.vercel.app'));
-for(const id of ['bidesh','mulberry','paisa'])assert(fs.existsSync('dist/site/media/'+id+'.mp4'));
+for(const id of ['bidesh','mulberry','paisa','bijuli'])assert(fs.existsSync('dist/site/media/'+id+'.mp4'));
 const {default:api}=await import('./api/contact.js');
 const deliveries=[];
 globalThis.fetch=async(url,options)=>{deliveries.push(options);return Response.json({success:'true'})};

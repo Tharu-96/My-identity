@@ -85,7 +85,7 @@ export default {
     const path=new URL(request.url).pathname;
     if(path==='/api/contact')return contact(request,env);
     if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{...security,Allow:'GET, HEAD'}});
-    if(/^\/media\/(bidesh|mulberry|paisa)\.mp4$/.test(path)&&env?.ASSETS){
+    if(/^\/media\/(bidesh|mulberry|paisa|bijuli)\.mp4$/.test(path)&&env?.ASSETS){
       const media=await env.ASSETS.fetch(request);
       const headers=new Headers(media.headers);
       for(const [name,value] of Object.entries(security))headers.set(name,value);
