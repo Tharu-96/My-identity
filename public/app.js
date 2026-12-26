@@ -156,8 +156,6 @@ form.onsubmit=async e=>{
   const receipt=await result.json();
   if(result.ok&&receipt.status==='accepted'){
    say('Thanks! Your message was accepted for delivery.');form.reset();form.onchange()
-  }else if(receipt.status==='activation'){
-   say('Email confirmation is pending. For now, you can reach me on LinkedIn.',true)
   }else if(result.status===429){
    say('Please wait a minute before sending again.',true)
   }else if(result.status===400){

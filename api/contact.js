@@ -10,6 +10,7 @@ export default {
     const forwarded=new Request(request.url,{method:request.method,headers,body:request.body,duplex:'half'});
     return site.fetch(forwarded,{
       CONTACT_TO:process.env.CONTACT_TO,
+      RESEND_API_KEY:process.env.RESEND_API_KEY,
       SITE_URL:domain?'https://'+domain:new URL(request.url).origin
     });
   }

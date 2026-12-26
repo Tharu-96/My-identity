@@ -57,11 +57,12 @@ const post=(body,headers={},env={})=>site.fetch(new Request('http://localhost/ap
 }),env);
 const realFetch=globalThis.fetch;
 const sent=[];
-globalThis.fetch=async(url,options)=>{sent.push(JSON.parse(options.body));return Response.json({success:'true'})};
+let reply=()=>Response.json({id:'test'});
+globalThis.fetch=async(url,options)=>{sent.push({url,key:options.headers.Authorization,...JSON.parse(options.body)});return reply()};
 try{
- const env={CONTACT_TO:'owner@example.com'};
+ const env={CONTACT_TO:'owner@example.com',RESEND_API_KEY:'test-key'};
  assert.equal((await get('api/contact')).status,405);
- assert.equal((await post(letter)).status,503);
+ for(const missing of [{},{CONTACT_TO:env.CONTACT_TO},{RESEND_API_KEY:env.RESEND_API_KEY}])assert.equal((await post(letter,{},missing)).status,503);
  assert.equal((await post(letter,{Origin:'https://evil.example'},env)).status,403);
  assert.equal((await post(letter,{Origin:''},env)).status,403,'Origin is required');
  assert.equal((await post(letter,{'Sec-Fetch-Site':'cross-site'},env)).status,403);
@@ -76,10 +77,21 @@ try{
  assert.equal(sent.length,0);
  const accepted=await post(letter,{'CF-Connecting-IP':'192.0.2.1'},env);
  assert.equal(accepted.status,200);
- assert(!(await accepted.text()).includes(env.CONTACT_TO));
- assert.equal(sent[0].message,letter.message);
+ assert.deepEqual(await accepted.json(),{status:'accepted'});
+ assert.equal(sent[0].url,'https://api.resend.com/emails');
+ assert.equal(sent[0].key,'Bearer test-key');
+ assert.deepEqual(sent[0].to,[env.CONTACT_TO]);
+ assert.equal(sent[0].reply_to,letter.email);
+ assert(sent[0].text.includes(letter.message)&&sent[0].text.includes(letter.sender));
  assert.equal((await post(letter,{'CF-Connecting-IP':'192.0.2.1'},env)).status,429);
  assert.equal(sent.length,1);
+ const log=console.error;console.error=()=>{};
+ try{
+  reply=()=>Response.json({name:'validation_error',message:env.CONTACT_TO},{status:403});
+  const refused=await post(letter,{'CF-Connecting-IP':'192.0.2.2'},env);
+  assert.equal(refused.status,502);
+  assert.deepEqual(await refused.json(),{status:'unavailable'});
+ }finally{console.error=log}
 }finally{globalThis.fetch=realFetch}
 console.log('Passed. Security headers and contact endpoint checks.');
 
@@ -89,19 +101,20 @@ for(const rule of vercel.headers)for(const {key,value} of rule.headers)assert.eq
 assert(vercel.headers.some(rule=>rule.source==='/'&&rule.headers.some(h=>h.key==='Content-Security-Policy')));
 process.env.VERCEL_PROJECT_PRODUCTION_URL='portfolio.example';
 process.env.CONTACT_TO='owner@example.com';
+process.env.RESEND_API_KEY='test-key';
 await import('./build-site.mjs');
 const built=fs.readFileSync('dist/site/index.html','utf8');
 assert(built.includes('<link rel="canonical" href="https://portfolio.example/">')&&!built.includes('digital-identity-amber-five.vercel.app'));
 for(const id of ['bidesh','mulberry','paisa','bijuli'])assert(fs.existsSync('dist/site/media/'+id+'.mp4'));
 const {default:api}=await import('./api/contact.js');
 const deliveries=[];
-globalThis.fetch=async(url,options)=>{deliveries.push(options);return Response.json({success:'true'})};
+globalThis.fetch=async(url,options)=>{deliveries.push(options);return Response.json({id:'test'})};
 try{
  const submit=(ip,forged,origin='https://portfolio.example')=>api.fetch(new Request('https://portfolio.example/api/contact',{
   method:'POST',headers:{Origin:origin,'Content-Type':'application/json','x-real-ip':ip,'CF-Connecting-IP':forged},body:JSON.stringify(letter)}));
  assert.equal((await submit('192.0.2.9','a','https://evil.example')).status,403);
  assert.equal((await submit('192.0.2.9','a')).status,200);
- assert.equal(deliveries[0].headers.Origin,'https://portfolio.example');
+ assert.equal(deliveries[0].headers.Authorization,'Bearer test-key');
  assert.equal((await submit('192.0.2.9','b')).status,429,'A forged address must not skip the cooldown');
  assert.equal((await api.fetch(new Request('https://portfolio.example/api/contact'))).status,405);
 }finally{globalThis.fetch=realFetch}

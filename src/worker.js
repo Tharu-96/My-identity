@@ -1,4 +1,4 @@
-// The recipient is a runtime secret. Never send it or provider responses to the browser.
+// The recipient and API key are runtime secrets. Never send them or provider responses to the browser.
 const canonical = 'https://digital-identity-amber-five.vercel.app';
 const recent = new Map();
 const maxBody = 10000;
@@ -49,7 +49,7 @@ async function contact(req,env) {
   const [name,email,message]=[data.sender,data.email,data.message].map(s=>typeof s==='string'?s.trim():'');
   if(!name||name.length>70||!message||message.length>1000||email.length>180||
       /[\x00-\x1f\x7f<>]/.test(name+email)||!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(email))return answer('invalid',400);
-  if(!env.CONTACT_TO)return answer('offline',503);
+  if(!env.CONTACT_TO||!env.RESEND_API_KEY)return answer('offline',503);
   // Short per-instance cooldown. Expire entries and bound this in-memory map.
   const key=req.headers.get('CF-Connecting-IP')||email;
   const now=Date.now();
@@ -59,15 +59,19 @@ async function contact(req,env) {
   const timeout = new AbortController();
   const timer=setTimeout(()=>timeout.abort(),14000);
   try{
-    const provider=await fetch('https://formsubmit.co/ajax/'+env.CONTACT_TO,{
+    const provider=await fetch('https://api.resend.com/emails',{
       method:'POST',redirect:'error',signal:timeout.signal,
-      headers:{'Content-Type':'application/json','Accept':'application/json','Origin':home,'Referer':home+'/'},
-      body:JSON.stringify({name,email,message,topic:data.reason,_subject:'Portfolio · '+data.reason,_url:home+'/',_template:'table'})
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+env.RESEND_API_KEY,'User-Agent':'bipin-tharu-portfolio'},
+      body:JSON.stringify({
+        from:'Portfolio contact form <onboarding@resend.dev>',to:[env.CONTACT_TO],reply_to:email,
+        subject:'Portfolio · '+data.reason,
+        text:'Name: '+name+'\nEmail: '+email+'\nTopic: '+data.reason+'\n\n'+message
+      })
     });
     if(provider.status===429)return answer('slow',429);
     const receipt=await provider.json();
-    if(/activat|confirm your|verify your/i.test(receipt?.message||''))return answer('activation',202);
-    if(provider.ok && [true,'true'].includes(receipt?.success))return answer('accepted',200);
+    if(provider.ok&&receipt?.id)return answer('accepted',200);
+    console.error('Resend refused the message',provider.status,receipt?.name);
     return answer('unavailable',502);
   }catch{return answer('unavailable',502)}
   finally{clearTimeout(timer)}
